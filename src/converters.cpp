@@ -294,7 +294,7 @@ R_getVariantRef(SEXP ref)
       ERROR;
   }
 
-  if(EXTPTR_TAG(ref) != Rf_install("VARIANTReference")) {
+  if(R_ExternalPtrTag(ref) != Rf_install("VARIANTReference")) {
     PROBLEM "Argument to R_getVariantRef does not have the correct tag."
     ERROR;
   }
@@ -674,7 +674,7 @@ R_convertRObjectToDCOM(SEXP obj, VARIANT *var)
   errorLog("Type of argument %d\n", type);
 #endif
 
- if(type == EXTPTRSXP && EXTPTR_TAG(obj) == Rf_install("R_VARIANT")) {
+ if(type == EXTPTRSXP && R_ExternalPtrTag(obj) == Rf_install("R_VARIANT")) {
    VARIANT *tmp;
    tmp = (VARIANT *) R_ExternalPtrAddr(obj);
    if(tmp) {

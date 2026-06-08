@@ -5,3 +5,6 @@
 .*~$
 Makefile.gcc
 LICENSE
+^.*\.Rproj$
+^\.Rproj\.user$
+^RDCOMClient_.*\.zip$
