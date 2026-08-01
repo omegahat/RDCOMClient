@@ -39,7 +39,7 @@
    Supplying these avoids the need for an extra communication step
    with the COM object to map the names to identifiers.
    One must compute these values using the type library
-   (see \code{\link[SWinTypeLibs]{getNameIDs}}) or 
+   (see \code{SWinTypeLibs::getNameIDs}) or
    via other type information gathered from the object or 
    another type library tool, e.g. oleviewer, Visual Basic Editor's type brower.
    }
@@ -65,7 +65,7 @@
 \seealso{
   \code{\link{COMCreate}}
   \code{\link{COMAccessors}}
-  \code{\link[SWinTypeLibs]{getNameIDs}}
+  \code{SWinTypeLibs::getNameIDs}
 }
 
 \note{

@@ -48,11 +48,11 @@ COM method  call.
 
 \section{Methods}{
   \describe{
-    \item{\$}{\code{signature(x = "COMIDispatch")}: 
+    \item{\code{$}}{\code{signature(x = "COMIDispatch")}:
        accessor for a method in the COM object. This returns
        a function that can be used to invoke the named method
        See \code{$} in \code{\link{COMAccessors}} }
-    \item{\$<-}{\code{signature(x = "COMIDispatch", "ANY")}: 
+    \item{\code{$<-}}{\code{signature(x = "COMIDispatch", "ANY")}:
      generates an error as one cannot assign to a function/method.
      This is implemeted this way for symmetry so that 
      assigning to a property (\code{x[["foo"]] <- 1})

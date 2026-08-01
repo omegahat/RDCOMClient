@@ -61,7 +61,7 @@ These classes form part of the run-time infrastructure
 for "compiled" or pre-processed classes to DCOM interfaces
 that  are generated from the type library describing a collection
 of COM interfaces. See the \code{SWinTypeLibs} package
-and the \code{\link[SWinTypeLibs]{generateInterface}} function.
+and the \code{SWinTypeLibs::generateInterface} function.
 
 }
 \section{Objects from the Class}{
