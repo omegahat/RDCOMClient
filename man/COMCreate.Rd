@@ -21,7 +21,7 @@ getCOMInstance(guid, force = TRUE, silent = FALSE)
    the server is created, e.g. the location of the machine, etc.}
   \item{guid}{a string (character vector of length 1) that identifies the 
    GUID - Global Unique Identifier - for the COM interface of interest.
-   This should have the curly braces ('{...}').}
+   This should include the surrounding curly braces.}
   \item{existing}{a logical value. If this is \code{TRUE}, then first we try to 
     connect to an existing instance of the specified DCOM server,
     If no such instance exists, then we create a new one.

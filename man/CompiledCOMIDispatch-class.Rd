@@ -55,9 +55,9 @@ Class \code{"IUnknown"}, by class \code{"COMIDispatch"}.
 }
 \section{Methods}{
   \describe{
-    \item{\$}{\code{signature(x = "CompiledCOMIDispatch")}: 
+    \item{\code{$}}{\code{signature(x = "CompiledCOMIDispatch")}:
         access a property or call a method.}
-    \item{\$<-}{\code{signature(x = "CompiledCOMIDispatch", name = "character")}: ... }
+    \item{\code{$<-}}{\code{signature(x = "CompiledCOMIDispatch", name = "character")}: ... }
     \item{[[}{\code{signature(x = "CompiledCOMIDispatch", i = "character")}: ... }
   }
 }
@@ -72,8 +72,8 @@ Class \code{"IUnknown"}, by class \code{"COMIDispatch"}.
 
 \seealso{
  \code{\link{COMIDispatch-class}}
- \code{\link[SWinTypeLibs]{generateInterface}}
- \code{\link[SWinTypeLibs]{writeCode}}
+ \code{SWinTypeLibs::generateInterface}
+ \code{SWinTypeLibs::writeCode}
 }
 %\examples{}
 \keyword{classes}

@@ -97,7 +97,7 @@ setMethod("$", "CompiledCOMIDispatch",
              } else if(!is.na(idx.methods) && !is.na(idx)) {
                 method = Methods[[idx.methods]]
                 property = GetProperty[[idx.methods]]
-                f = function() {
+                f = function(.x) {
                    if(nargs() == 0)
                      property(.x)
                    else  {
@@ -471,7 +471,7 @@ function(type, env = NA, namesOnly = FALSE)
  if(!isClass(type))
   stop(type, " is not the name of a class")
 
- if(!("CompiledCOMIDispatch" %in% names(getExtends(getClass(type)))))
+ if(!methods::extends(type, "CompiledCOMIDispatch"))
    stop(type, " is not the name of a COMIDispatch type class. This only workds for CompiledCOMIDispatch classes.\nIf you want to know about a DCOM type, use the SWinTypeLibs package or the Object Browser in the Visual Basic Editor in Word/Excel")
 
  ids = paste("COM", type, c("GetProperty", "SetProperty", "Methods"), sep = ".")
