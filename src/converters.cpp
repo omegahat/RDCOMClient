@@ -21,47 +21,48 @@ SEXP UnList(SEXP ans);
 BSTR
 AsBstr(const char *str)
 {
-  BSTR ans = NULL;
   if(!str)
     return(NULL);
 
-  int size = strlen(str);
-  int wideSize = MultiByteToWideChar(CP_UTF8, 0, str, -1, NULL, 0);
-  LPOLESTR wstr = (LPWSTR) S_alloc(wideSize, sizeof(OLECHAR)); 
-  if(MultiByteToWideChar(CP_UTF8, 0, str, size, wstr, wideSize) == 0 && str[0]) {
+  int wideSize = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS,
+                                     str, -1, NULL, 0);
+  if(wideSize == 0) {
+    PROBLEM "Can't determine UTF-16 length for '%s'", str
+    ERROR;
+  }
+
+  LPOLESTR wstr = (LPOLESTR) S_alloc(wideSize, sizeof(OLECHAR));
+  if(MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS,
+                         str, -1, wstr, wideSize) == 0) {
     PROBLEM "Can't create BSTR for '%s'", str
     ERROR;
   }
 
-  ans = SysAllocStringLen(wstr, size);
-
-  return(ans);
+  return(SysAllocStringLen(wstr, wideSize - 1));
 }
 
 char *
 FromBstr(BSTR str)
 {
-  char *ptr = NULL;
-  DWORD len;
-
   if(!str)
     return(NULL);
 
-  len = WideCharToMultiByte(CP_UTF8, 0, str, -1, NULL, 0, NULL, NULL);
+  int size = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS,
+                                 str, -1, NULL, 0, NULL, NULL);
+  if(size == 0) {
+    PROBLEM "Can't determine UTF-8 length of wide string"
+    ERROR;
+  }
 
-  if(len < 1)
-    len = 0;
-
-  ptr = (char *) S_alloc(len, sizeof(char));
-  if(len > 0) {
-    DWORD ok = WideCharToMultiByte(CP_UTF8, 0, str, -1, ptr, len, NULL, NULL);
-    if(ok == 0) 
-      ptr = NULL;
+  char *ptr = (char *) S_alloc(size, sizeof(char));
+  if(WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS,
+                         str, -1, ptr, size, NULL, NULL) == 0) {
+    PROBLEM "Can't convert wide string to UTF-8"
+    ERROR;
   }
 
   return(ptr);
 }
-
 
 /*
  Get the number of dimensions.
